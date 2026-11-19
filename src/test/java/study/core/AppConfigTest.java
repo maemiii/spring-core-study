@@ -37,7 +37,9 @@ public class AppConfigTest {
     void 주문서비스조회() {
         memberService.join(new Member(3L, "name3", Grade.BASIC));
         Order order = orderService.createOrder(3L, "물건", 30000);
-        Assertions.assertEquals("name3", orderService.);
+
+        Assertions.assertEquals(3L, order.getMemberId());
+        Assertions.assertEquals(30000, order.calculatePrice());
     }
 
 }

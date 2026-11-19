@@ -1,18 +1,22 @@
 package study.core;
 
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import study.core.discount.DiscountPolicy;
-import study.core.discount.FixDiscountPolicy;
-import study.core.member.*;
+import study.core.member.Grade;
+import study.core.member.Member;
+import study.core.member.MemberService;
 import study.core.order.Order;
 import study.core.order.OrderService;
-import study.core.order.OrderServiceImpl;
 
 public class App {
     public static void main(String[] args) {
-        AppConfig config = new AppConfig();
+        ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+        ApplicationContext context2 = new AnnotationConfigApplicationContext(DuplicateDiscountConfig.class);
 
-        MemberService memberService = config.memberService();
-        OrderService orderService = config.orderService();
+        MemberService memberService = context.getBean("memberService", MemberService.class);
+        OrderService orderService = context.getBean("orderService", OrderService.class);
+        DiscountPolicy discountPolicy = context2.getBean("rateDiscountPolicy", DiscountPolicy.class);
 
         Member member = new Member(1L, "Kim", Grade.VIP);
         memberService.join(member);
