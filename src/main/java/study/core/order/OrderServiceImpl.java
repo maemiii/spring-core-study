@@ -1,9 +1,11 @@
 package study.core.order;
 
+import org.springframework.stereotype.Service;
 import study.core.discount.DiscountPolicy;
 import study.core.member.Member;
 import study.core.member.MemberRepository;
 
+@Service
 public class OrderServiceImpl implements OrderService {
     private final MemberRepository memberRepository;
     private final DiscountPolicy discountPolicy;
